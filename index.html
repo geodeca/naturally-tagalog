@@ -491,7 +491,7 @@
     </nav>
 
     <!-- FLOATING SOS BUTTON (Red 52px) -->
-    <div class="fixed bottom-6 right-6 z-40">
+    <div class="fixed bottom-24 right-6 z-40">
         <button onclick="toggleSosModal()" class="w-14 h-14 bg-rose-600 hover:bg-rose-700 text-white rounded-full shadow-lg shadow-rose-300 flex flex-col items-center justify-center font-black transition hover:scale-105 active:scale-95 border-2 border-white">
             <span class="text-xs">SOS</span>
             <span class="text-[9px] opacity-90">20</span>
@@ -7086,7 +7086,7 @@
 
                 return `
                     <button onclick="selectCategory('${topic.replace(/'/g, "\'")}')" 
-                        class="px-3.5 py-1.5 rounded-xl font-bold whitespace-normal transition text-xs flex flex-col items-center text-center gap-1 min-w-[160px] ${
+                        class="px-3.5 py-1.5 rounded-xl font-bold whitespace-nowrap transition text-xs flex flex-col items-start gap-1 min-w-[135px] ${
                             isActive 
                             ? 'bg-amberBrand-500 text-slate-950 shadow-sm' 
                             : 'bg-tealBrand-700/80 text-teal-100 hover:bg-tealBrand-600 border border-teal-600/40'
