@@ -124,6 +124,9 @@
                 <button onclick="toggleAboutModal()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition flex items-center gap-1.5">
                     <i class="fa-solid fa-circle-info"></i> About
                 </button>
+                <button onclick="toggleAnnouncementsModal()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-bullhorn"></i> Announcements
+                </button>
                 <button onclick="openAddModal()" class="px-3 py-2 bg-amberBrand-500 hover:bg-amberBrand-600 text-slate-950 font-extrabold rounded-xl text-xs shadow-md flex items-center gap-1.5 transition">
                     <i class="fa-solid fa-plus"></i> Add Content
                 </button>
@@ -137,10 +140,22 @@
             </div>
         </div>
 
-        <!-- LANGUAGE ISLAND TOPICS (Horizontal Scroll, Filtered by Active Tier) -->
+        <!-- LANGUAGE ISLAND TOPICS (Arrow-Navigated Horizontal Scroll, Filtered by Active Tier) -->
         <div class="border-t border-tealBrand-800 bg-tealBrand-800/80 py-2 px-4">
-            <div class="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto hide-scrollbar text-xs" id="categoryContainer">
-                <!-- Chips injected via JS -->
+            <div class="max-w-7xl mx-auto flex items-center gap-2 text-xs">
+                <button type="button" id="categoryScrollLeft" onclick="scrollCategoryContainer(-1)"
+                    class="shrink-0 w-9 h-9 rounded-xl bg-tealBrand-900/80 hover:bg-tealBrand-700 text-white border border-teal-600/50 flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed transition"
+                    aria-label="Scroll to previous Language Islands" title="Previous islands" disabled>
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <div class="flex-1 min-w-0 flex items-center gap-2 overflow-x-auto hide-scrollbar text-xs" id="categoryContainer">
+                    <!-- Chips injected via JS -->
+                </div>
+                <button type="button" id="categoryScrollRight" onclick="scrollCategoryContainer(1)"
+                    class="shrink-0 w-9 h-9 rounded-xl bg-tealBrand-900/80 hover:bg-tealBrand-700 text-white border border-teal-600/50 flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed transition"
+                    aria-label="Scroll to next Language Islands" title="Next islands">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
             </div>
         </div>
         <!-- Offline Status Banner (Hidden when online) -->
@@ -736,6 +751,55 @@
             <div class="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
                 <span class="text-[11px] text-slate-500">Tip: Read and speak each card aloud 3–5 times until natural.</span>
                 <button onclick="toggleAboutModal()" class="px-4 py-2 bg-tealBrand-700 hover:bg-tealBrand-800 text-white font-bold text-xs rounded-xl">Got It</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: DEVELOPER ANNOUNCEMENTS (STATIC / OFFLINE / READ-ONLY) -->
+    <div id="announcementsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+            <div class="p-4 bg-tealBrand-700 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center">
+                        <i class="fa-solid fa-bullhorn text-teal-200"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif font-extrabold text-base">Developer Announcements</h3>
+                        <p class="text-[11px] text-teal-100/90">Updates and what's coming to Naturally Tagalog</p>
+                    </div>
+                </div>
+                <button onclick="toggleAnnouncementsModal()" class="text-white/80 hover:text-white p-1" aria-label="Close announcements"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-5 text-xs text-slate-700 leading-relaxed">
+                <section class="space-y-2">
+                    <h4 class="font-extrabold text-sm text-slate-900 border-b border-slate-100 pb-1">Current Version (1.0.4)</h4>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Language Island buttons now wrap properly.</li>
+                        <li>SOS button repositioned to prevent overlap with bottom controls.</li>
+                        <li>Additional curriculum improvements and interface polish.</li>
+                        <li>Continued preparation for Google Play release.</li>
+                    </ul>
+                </section>
+                <section class="space-y-2">
+                    <h4 class="font-extrabold text-sm text-slate-900 border-b border-slate-100 pb-1">Coming Soon</h4>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Additional Language Islands.</li>
+                        <li>Expanded vocabulary and sentence packs.</li>
+                        <li>Further usability improvements based on tester feedback.</li>
+                        <li>Potential future audio enhancements.</li>
+                    </ul>
+                </section>
+                <section class="space-y-2">
+                    <h4 class="font-extrabold text-sm text-slate-900 border-b border-slate-100 pb-1">Known Limitations</h4>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Audio currently uses device speech synthesis.</li>
+                        <li>Voice quality may vary between Android devices.</li>
+                        <li>Additional audio improvements will be evaluated after Play Store testing.</li>
+                    </ul>
+                </section>
+            </div>
+            <div class="p-4 bg-slate-50 border-t border-slate-100 flex justify-end">
+                <button onclick="toggleAnnouncementsModal()" class="px-4 py-2 bg-tealBrand-700 hover:bg-tealBrand-800 text-white font-bold text-xs rounded-xl">Got It</button>
             </div>
         </div>
     </div>
@@ -7060,6 +7124,24 @@
             } else renderDeck();
         }
 
+        function scrollCategoryContainer(direction) {
+            const container = document.getElementById('categoryContainer');
+            if (!container) return;
+            container.scrollBy({ left: direction * Math.max(220, Math.round(container.clientWidth * 0.75)), behavior: 'smooth' });
+            // Update after the smooth scroll has had time to move.
+            window.setTimeout(updateCategoryScrollButtons, 350);
+        }
+
+        function updateCategoryScrollButtons() {
+            const container = document.getElementById('categoryContainer');
+            const leftButton = document.getElementById('categoryScrollLeft');
+            const rightButton = document.getElementById('categoryScrollRight');
+            if (!container || !leftButton || !rightButton) return;
+            const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
+            leftButton.disabled = container.scrollLeft <= 2;
+            rightButton.disabled = container.scrollLeft >= maxScroll - 2;
+        }
+
         function renderCategoryChips() {
             const container = document.getElementById('categoryContainer');
             const tierPool = getTierFilteredPool();
@@ -7086,7 +7168,7 @@
 
                 return `
                     <button onclick="selectCategory('${topic.replace(/'/g, "\'")}')" 
-                        class="px-3.5 py-1.5 rounded-xl font-bold whitespace-nowrap transition text-xs flex flex-col items-start gap-1 min-w-[135px] ${
+                        class="px-3.5 py-1.5 rounded-xl font-bold whitespace-normal transition text-xs flex flex-col items-center text-center gap-1 min-w-[160px] ${
                             isActive 
                             ? 'bg-amberBrand-500 text-slate-950 shadow-sm' 
                             : 'bg-tealBrand-700/80 text-teal-100 hover:bg-tealBrand-600 border border-teal-600/40'
@@ -7102,7 +7184,19 @@
                     </button>
                 `;
             }).join('');
+            // Keep navigation controls in sync whenever the visible topic list changes.
+            container.scrollLeft = 0;
+            updateCategoryScrollButtons();
         }
+
+
+        // Keep arrow states accurate for touch swipes, mouse-wheel scrolling, and viewport changes.
+        document.addEventListener('DOMContentLoaded', () => {
+            const categoryContainer = document.getElementById('categoryContainer');
+            if (categoryContainer) categoryContainer.addEventListener('scroll', updateCategoryScrollButtons, { passive: true });
+            window.addEventListener('resize', updateCategoryScrollButtons);
+            updateCategoryScrollButtons();
+        });
 
         function selectCategory(cat) {
             activeCategory = cat;
@@ -7799,6 +7893,12 @@
             el.classList.toggle('hidden');
             if (willOpen && !fromHistory) pushNavHistoryState({ view: 'modal', modal: 'aboutModal' });
         }
+        function toggleAnnouncementsModal(fromHistory = false) {
+            const el = document.getElementById('announcementsModal');
+            const willOpen = el.classList.contains('hidden');
+            el.classList.toggle('hidden');
+            if (willOpen && !fromHistory) pushNavHistoryState({ view: 'modal', modal: 'announcementsModal' });
+        }
         function openAddModal(fromHistory = false) {
             document.getElementById('addModal').classList.remove('hidden');
             if (!fromHistory) pushNavHistoryState({ view: 'modal', modal: 'addModal' });
@@ -8162,6 +8262,11 @@ TOPIC FOR THIS PACK: [Insert your topic, e.g., "10 words and 5 sentences for Con
             const aboutModal = document.getElementById('aboutModal');
             if (aboutModal && !aboutModal.classList.contains('hidden')) {
                 aboutModal.classList.add('hidden');
+                return true;
+            }
+            const announcementsModal = document.getElementById('announcementsModal');
+            if (announcementsModal && !announcementsModal.classList.contains('hidden')) {
+                announcementsModal.classList.add('hidden');
                 return true;
             }
             // 2. If not on Home ('daily') tab, navigate cleanly back to Home instead of exiting app
