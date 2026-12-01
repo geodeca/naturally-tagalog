@@ -402,11 +402,22 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button onclick="toggleAllTranslationsMode()" id="globalTransModeBtn"
-                            class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-language text-tealBrand-700"></i>
-                        <span id="globalTransModeLabel">Translations: Natural</span>
-                    </button>
+                    <div class="flex items-center gap-1.5" role="group" aria-label="Choose translation style">
+                        <i class="fa-solid fa-language text-tealBrand-700" aria-hidden="true"></i>
+                        <span class="text-[10px] font-semibold text-slate-500 hidden sm:inline">Translation:</span>
+                        <div class="inline-flex items-center rounded-lg border border-slate-200 bg-slate-100 p-0.5">
+                            <button type="button" onclick="toggleAllTranslationsMode(false)" id="globalTransNaturalBtn"
+                                    aria-pressed="true" title="Show natural, everyday English meaning"
+                                    class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-tealBrand-700 text-white shadow-sm transition">
+                                Natural
+                            </button>
+                            <button type="button" onclick="toggleAllTranslationsMode(true)" id="globalTransLiteralBtn"
+                                    aria-pressed="false" title="Show word-for-word literal translation"
+                                    class="px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-600 hover:bg-white transition">
+                                Literal
+                            </button>
+                        </div>
+                    </div>
                     <span class="text-xs font-semibold text-slate-500" id="deckItemCountText">Showing items</span>
                 </div>
             </div>
@@ -7005,11 +7016,26 @@
             renderDeck();
         }
 
-        function toggleAllTranslationsMode() {
-            globalLiteralMode = !globalLiteralMode;
+        function updateGlobalTranslationToggleUI() {
+            const naturalBtn = document.getElementById('globalTransNaturalBtn');
+            const literalBtn = document.getElementById('globalTransLiteralBtn');
+            if (!naturalBtn || !literalBtn) return;
+
+            naturalBtn.setAttribute('aria-pressed', String(!globalLiteralMode));
+            literalBtn.setAttribute('aria-pressed', String(globalLiteralMode));
+
+            naturalBtn.className = !globalLiteralMode
+                ? 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-tealBrand-700 text-white shadow-sm transition'
+                : 'px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-600 hover:bg-white transition';
+            literalBtn.className = globalLiteralMode
+                ? 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-tealBrand-700 text-white shadow-sm transition'
+                : 'px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-600 hover:bg-white transition';
+        }
+
+        function toggleAllTranslationsMode(mode) {
+            globalLiteralMode = typeof mode === 'boolean' ? mode : !globalLiteralMode;
             literalCardIds.clear();
-            const lbl = document.getElementById('globalTransModeLabel');
-            if (lbl) lbl.innerText = globalLiteralMode ? 'Translations: Literal' : 'Translations: Natural';
+            updateGlobalTranslationToggleUI();
             renderDeck();
             showStatusToast(globalLiteralMode ? 'Showing word-by-word literal translations' : 'Showing natural English translations');
         }
